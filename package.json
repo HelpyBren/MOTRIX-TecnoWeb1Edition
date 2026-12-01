@@ -43,7 +43,7 @@
   "description": "MOTRIX — Plataforma IoT de rehabilitación de miembro superior con ESP32",
   "main": "server/index.cjs",
   "engines": {
-    "node": ">=20.11"
+    "node": "20.x"
   },
   "prisma": {
     "schema": "prisma/schema.prisma"
