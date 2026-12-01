@@ -11,6 +11,7 @@
 
 const path = require("path");
 const crypto = require("crypto");
+const { PrismaClientKnownRequestError } = require("@prisma/client");
 const { prisma } = require("./db.cjs");
 const { hashPassword } = require("./utils/security.cjs");
 
