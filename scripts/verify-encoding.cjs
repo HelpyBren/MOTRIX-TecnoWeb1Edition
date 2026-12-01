@@ -19,7 +19,7 @@ for (let i = 0; i < bytes.length - 1; i++) {
     // Check if this 0xC3 is part of a valid UTF-8 sequence
     // 0xC3 should be followed by a byte in range 0x80-0xBF
     if (bytes[i + 1] < 0x80 || bytes[i + 1] > 0xBF) {
-      console.log(`Potential encoding issue at offset ${i}: byte 0xC3 followed by 0x${bytes[i + 1].toString(16)}`);
+      console.log("Potential encoding issue at offset " + i + ": byte 0xC3 followed by 0x" + bytes[i + 1].toString(16));
       hasIssue = true;
     }
   }
@@ -28,7 +28,7 @@ for (let i = 0; i < bytes.length - 1; i++) {
 // Also check specifically for the "³" character issue - looking for 0xB3 standalone
 for (let i = 0; i < bytes.length; i++) {
   if (bytes[i] === 0xB3) {
-    console.log(`Found 0xB3 (latin-1 superscript ³) at offset ${i}`);
+    console.log("Found 0xB3 (latin-1 superscript ³) at offset " + i);
     hasIssue = true;
   }
 }
@@ -44,6 +44,6 @@ const configIdx = content.indexOf("Configuraci");
 if (configIdx >= 0) {
   const snippet = content.substring(configIdx, configIdx + 20);
   const configBytes = Buffer.from(snippet, "utf8");
-  console.log(`\nSnippet around "Configuraci": "${snippet}"`);
-  console.log(`Bytes: [${configBytes.map(b => "0x${b.toString(16)}").join(", ")}]`);
+  console.log("\nSnippet around Configuraci: " + JSON.stringify(snippet));
+  console.log("Bytes: [" + configBytes.map(b => "0x" + b.toString(16)).join(", ") + "]");
 }
