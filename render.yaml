@@ -3,6 +3,9 @@ services:
     name: motrix-tecnoweb1
     env: node
     plan: free
+    # Node 20 LTS required for better-sqlite3@11.3.1 compatibility
+    # Render default (Node 26) breaks native modules
+    nodeVersion: "20"
     buildCommand: npm install && npm run build
     startCommand: node server/index.cjs
     envVars:
