@@ -9,12 +9,15 @@ const { prisma, dbPath, checkSchema } = require("./db.cjs");
 const { createApp } = require("./app.cjs");
 const { bridge } = require("./services/mqttBridge.cjs");
 const { cleanupExpired } = require("./middleware/auth.cjs");
+const { createAdminIfNeeded } = require("./admin.cjs");
 
 async function main() {
   console.log(`[MOTRIX] Base de datos: ${dbPath}`);
   for (const w of config.validate()) console.warn(`[MOTRIX] Aviso: ${w}`);
   const schemaOk = await checkSchema();
   if (!schemaOk) console.warn("[MOTRIX] Advertencia: Check de esquema no pasó, pero el servidor continuará.");
+
+  await createAdminIfNeeded();
 
   const usuarios = await prisma.usuario.count();
   if (usuarios === 0) {
