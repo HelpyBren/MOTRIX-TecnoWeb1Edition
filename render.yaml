@@ -19,10 +19,8 @@ services:
         value: "true"
       - key: DATABASE_URL
         value: "file:./dev.db"
-      - key: JWT_SECRET
-        sync: false
-      - key: DEVICE_MASTER_KEY
-        sync: false
+      # JWT_SECRET and DEVICE_MASTER_KEY: set these as secrets in Render dashboard after deploy
+# sync: false prevents Render from committing these from git history
       - key: SESSION_TTL_HOURS
         value: "12"
       - key: RESET_TOKEN_TTL_MINUTES
