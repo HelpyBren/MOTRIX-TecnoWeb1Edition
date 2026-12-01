@@ -3,7 +3,7 @@ services:
     name: motrix-tecnoweb1
     env: node
     plan: free
-    buildCommand: npm install && npm run build
+    buildCommand: rm -rf dist && npm install && npm run build
     startCommand: npm run db:migrate && prisma generate && sleep 5 && node server/index.cjs
     envVars:
       - key: NODE_ENV

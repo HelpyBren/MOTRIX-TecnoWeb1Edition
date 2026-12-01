@@ -62,23 +62,17 @@ function createApp() {
   app.use("/api", api);
 
   /* --------------------------- Frontend ---------------------------- */
-  const publicDir = path.join(config.root, "public");
-  // Páginas internas: sin sesión válida se redirige al login.
-  for (const pagina of ["/dashboard.html", "/registro.html"]) {
-    app.get(pagina, protectPage, (_req, res, next) => { res.set("Cache-Control", "no-store"); next(); });
-  }
-  app.get("/dashboard", (_req, res) => res.redirect(301, "/dashboard.html"));
-  app.get("/login", (_req, res) => res.redirect(301, "/login.html"));
-  app.use(express.static(publicDir, {
+  const distDir = path.join(config.root, "dist");
+  // Servir el frontend build de Vite desde dist/
+  app.use(express.static(distDir, {
     extensions: ["html"],
     setHeaders(res, filePath) {
       if (/\.(webp|jpg|jpeg|png|svg|woff2?)$/.test(filePath)) res.setHeader("Cache-Control", "public, max-age=604800");
     },
   }));
+  // Ruta de fallback: si el archivo no existe en dist/, servir index.html
   app.use((req, res) => {
-    res.status(404);
-    if (req.accepts("html")) return res.sendFile(path.join(publicDir, "404.html"));
-    res.json({ error: "No encontrado" });
+    res.sendFile(path.join(distDir, "index.html"));
   });
 
   /* ------------------------ Manejo de errores ----------------------- */
