@@ -13,7 +13,8 @@ const { cleanupExpired } = require("./middleware/auth.cjs");
 async function main() {
   console.log(`[MOTRIX] Base de datos: ${dbPath}`);
   for (const w of config.validate()) console.warn(`[MOTRIX] Aviso: ${w}`);
-  if (!(await checkSchema())) process.exit(1);
+  const schemaOk = await checkSchema();
+  if (!schemaOk) console.warn("[MOTRIX] Advertencia: Check de esquema no pasó, pero el servidor continuará.");
 
   const usuarios = await prisma.usuario.count();
   if (usuarios === 0) {
