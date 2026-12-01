@@ -11,7 +11,7 @@
 
 const path = require("path");
 const crypto = require("crypto");
-const { prisma } = require("./db.cjs");
+const { PrismaClientKnownRequestError, prisma } = require("./db.cjs");
 
 async function createAdminIfNeeded() {
   // Solo intentamos si no hay variables de entorno forzando el bypass
