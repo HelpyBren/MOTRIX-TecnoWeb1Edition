@@ -6,12 +6,12 @@
    ====================================================================== */
 "use strict";
 
-const { PrismaClient } = require("@prisma/client");
+const { PrismaClient, PrismaClientKnownRequestError } = require("@prisma/client");
 const config = require("./config.cjs");
 const { resolveSqlitePath } = require("./db-path.cjs");
 
 const dbPath = resolveSqlitePath(config.databaseUrl);
-const prisma = new PrismaClient();
+const prisma = new PrismaClient;
 
 async function checkSchema() {
   // Detecta una base sin migrar y explica cómo resolverlo.
