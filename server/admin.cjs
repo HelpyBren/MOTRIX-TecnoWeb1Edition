@@ -11,7 +11,8 @@
 
 const path = require("path");
 const crypto = require("crypto");
-const { PrismaClientKnownRequestError, prisma } = require("./db.cjs");
+const { prisma } = require("./db.cjs");
+const { hashPassword } = require("./utils/security.cjs");
 
 async function createAdminIfNeeded() {
   // Solo intentamos si no hay variables de entorno forzando el bypass
@@ -29,10 +30,8 @@ async function createAdminIfNeeded() {
 
   console.log(`[MOTRIX] No hay usuarios en la base de datos. Creando admin "${adminUsuario}"...`);
 
-  // Hashear la contraseña con scrypt (mismo algoritmo que usaríamos en el script)
-  const salt = crypto.randomBytes(16);
-  const derivedKey = crypto.scryptSync(adminPassword, salt, 64);
-  const passwordHash = Buffer.concat([salt, derivedKey]).toString("base64");
+  // Hashear la contraseña usando el mismo formato que security.cjs
+  const passwordHash = await hashPassword(adminPassword);
 
   try {
     await prisma.usuario.create({
