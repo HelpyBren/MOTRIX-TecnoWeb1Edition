@@ -16,7 +16,7 @@
 <!-- Chart.js (gráfica EMG) -->
 <script src="vendor/chart.umd.min.js"></script>
 </head>
-<body>
+<body class="cargando-sesion">
 
 
 <div class="sidebar-overlay" id="sidebarOverlay"></div>
@@ -67,7 +67,7 @@
         Usuarios
       </a>
       <a href="#configuracion" class="nav-item" data-view="configuracion">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6V21a2 2 0 1 1-4 0v-.2a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.6-1H3a2 2 0 1 1 0-4h.2a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.6V3a2 2 0 1 1 4 0v.2a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.6 1H21a2 2 0 1 1 0 4h-.2a1.7 1.7 0 0 0-1.5 1z"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6V21a2 2 0 1 1-4 0v-.2a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.6-1H3a2 2 0 1 1 0-4h.2a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9l-.1.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.6V3a2 2 0 1 1 4 0v.2a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.6 1H21a2 2 0 1 1 0 4h-.2a1.7 1.7 0 0 0-1.5 1z"/></svg>
         Configuración
       </a>
     </nav>
@@ -86,7 +86,7 @@
     <!-- Header -->
     <header class="topbar">
       <div class="pulse-line topbar__pulse">
-        <svg viewBox="0 0 400 28" preserveAspectRatio="none"><polyline fill="none" stroke="currentColor" stroke-width="1.6" points="0,14 30,14 40,4 50,24 60,14 100,14 130,14 140,4 150,24 160,14 200,14 230,14 240,4 250,24 260,14 300,14 330,14 340,4 350,24 360,14 400,14"/></svg>
+        <svg viewBox="0 0 400 28" preserveAspectRatio="none"><polyline fill="none" stroke="currentColor" stroke-width="1.6" points="0,14 30,14 40,4 50,24 60,14 100,14 130,14 140,4 150,24 160,14 200,14 230,14 240,4 250,24 260,14 300,14 330,14 340,4 350,24 360,14"/></svg>
       </div>
       <div class="topbar__left">
         <button class="topbar__menu-btn" id="menuBtn" aria-label="Abrir menú">
@@ -277,7 +277,6 @@
 
         <div class="metric-card">
           <div class="metric-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
-          <div class="metric-card__label">Repeticiones</div>
           <div class="metric-card__value" id="metricReps">0</div>
           <div class="metric-card__trend" id="trendReps">Sin datos</div>
         </div>
@@ -334,16 +333,16 @@
       </section>
 
       <!-- ================================================================
-           CUMPLIMIENTO DE REQUISITOS TÉCNICOS (solo visualización)
-           Ninguna tarjeta tiene todavía una medición registrada: todas se
-           muestran en estado de REFERENCIA (borde punteado, "Referencia").
-           Cuando exista una medición real, cambia en la tarjeta:
-             data-estado="referencia"  →  data-estado="verificado"
-             class="cumple cumple--referencia" → class="cumple cumple--verificado"
-             <small>Referencia</small> → <small>Verificado</small>
-           y añade el valor medido en .requisito__medido (ver ejemplo en
-           docs/CAMBIOS.md). Si la medición no cumple, usa "no-cumple".
-           ================================================================ -->
+         CUMPLIMIENTO DE REQUISITOS TÉCNICOS (solo visualización)
+         Ninguna tarjeta tiene todavía una medición registrada: todas se
+         muestran en estado de REFERENCIA (borde punteado, "Referencia").
+         Cuando exista una medición real, cambia en la tarjeta:
+           data-estado="referencia"  →  data-estado="verificado"
+           class="cumple cumple--referencia" → class="cumple cumple--verificado"
+           <small>Referencia</small> → <small>Verificado</small>
+         y añade el valor medido en .requisito__medido (ver ejemplo en
+         docs/CAMBIOS.md). Si la medición no cumple, usa "no-cumple".
+         ================================================================ -->
       <section class="requisitos" aria-labelledby="requisitosTitulo">
         <div class="requisitos__cabecera">
           <div>
@@ -365,7 +364,7 @@
               <div class="requisito__pie"><span class="cumple cumple--referencia" title="Valor de referencia: todavía no hay una medición registrada que confirme este requisito."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-dasharray="3 3"/><path d="M8.5 12.2l2.3 2.3 4.7-4.8"/></svg>Cumple<small>Referencia</small></span><span class="requisito__medido">Verificación: marcas de tiempo (timestamps)</span></div>
             </article>
             <article class="metric-card requisito" data-estado="referencia" data-codigo="REC-SOFT-04">
-              <div class="metric-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/></svg></div>
+              <div class="metric-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/></svg></div>
               <div class="metric-card__label">Tasa de refresco</div>
               <div class="metric-card__value requisito__limite"><span class="requisito__op">≥</span>10<span class="unit">Hz</span></div>
               <div class="requisito__pie"><span class="cumple cumple--referencia" title="Valor de referencia: todavía no hay una medición registrada que confirme este requisito."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-dasharray="3 3"/><path d="M8.5 12.2l2.3 2.3 4.7-4.8"/></svg>Cumple<small>Referencia</small></span><span class="requisito__medido">Verificación: marcas de tiempo (timestamps)</span></div>
@@ -379,19 +378,19 @@
               <div class="metric-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h2M7 7v10M11 4v16M15 8v8M19 10v4M21 12h0"/></svg></div>
               <div class="metric-card__label">Frecuencia de muestreo EMG</div>
               <div class="metric-card__value requisito__limite"><span class="requisito__op">≥</span>1<span class="unit">kHz</span></div>
-              <div class="requisito__pie"><span class="cumple cumple--referencia" title="Valor de referencia: todavía no hay una medición registrada que confirme este requisito."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-dasharray="3 3"/><path d="M8.5 12.2l2.3 2.3 4.7-4.8"/></svg>Cumple<small>Referencia</small></span><span class="requisito__medido">Verificación: inspección de red</span></div>
+              <div class="requisito__pie"><span class="cumple cumplereferencia" title="Valor de referencia: todavía no hay una medición registrada que confirme este requisito."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-dasharray="3 3"/><path d="M8.5 12.2l2.3 2.3 4.7-4.8"/></svg>Cumple<small>Referencia</small></span><span class="requisito__medido">Verificación: inspección de red</span></div>
             </article>
             <article class="metric-card requisito" data-estado="referencia" data-codigo="REC-ELE-03">
               <div class="metric-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/></svg></div>
               <div class="metric-card__label">Latencia WiFi/IoT</div>
               <div class="metric-card__value requisito__limite"><span class="requisito__op">≤</span>300<span class="unit">ms</span></div>
-              <div class="requisito__pie"><span class="cumple cumple--referencia" title="Valor de referencia: todavía no hay una medición registrada que confirme este requisito."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-dasharray="3 3"/><path d="M8.5 12.2l2.3 2.3 4.7-4.8"/></svg>Cumple<small>Referencia</small></span><span class="requisito__medido">Verificación: inspección de red</span></div>
+              <div class="requisito__pie"><span class="cumple cumplereferencia" title="Valor de referencia: todavía no hay una medición registrada que confirme este requisito."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-dasharray="3 3"/><path d="M8.5 12.2l2.3 2.3 4.7-4.8"/></svg>Cumple<small>Referencia</small></span><span class="requisito__medido">Verificación: inspección de red</span></div>
             </article>
             <article class="metric-card requisito" data-estado="referencia" data-codigo="REC-ELE-03">
               <div class="metric-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="7" height="7" rx="1.2"/><rect x="14" y="7" width="7" height="7" rx="1.2"/><path d="M10 10.5h4M17.5 17v3"/></svg></div>
               <div class="metric-card__label">Pérdida de paquetes</div>
               <div class="metric-card__value requisito__limite"><span class="requisito__op">&lt;</span>1<span class="unit">%</span></div>
-              <div class="requisito__pie"><span class="cumple cumple--referencia" title="Valor de referencia: todavía no hay una medición registrada que confirme este requisito."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-dasharray="3 3"/><path d="M8.5 12.2l2.3 2.3 4.7-4.8"/></svg>Cumple<small>Referencia</small></span><span class="requisito__medido">Verificación: inspección de red</span></div>
+              <div class="requisito__pie"><span class="cumple cumplereferencia" title="Valor de referencia: todavía no hay una medición registrada que confirme este requisito."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-dasharray="3 3"/><path d="M8.5 12.2l2.3 2.3 4.7-4.8"/></svg>Cumple<small>Referencia</small></span><span class="requisito__medido">Verificación: inspección de red</span></div>
             </article>
           </div>
         </div>
@@ -402,25 +401,25 @@
               <div class="metric-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M4 20 16 6"/><path d="M10 20a6 6 0 0 0-2-4.5"/></svg></div>
               <div class="metric-card__label">Velocidad angular</div>
               <div class="metric-card__value requisito__limite"><span class="requisito__op">≤</span>30<span class="unit">°/s</span></div>
-              <div class="requisito__pie"><span class="cumple cumple--referencia" title="Valor de referencia: todavía no hay una medición registrada que confirme este requisito."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-dasharray="3 3"/><path d="M8.5 12.2l2.3 2.3 4.7-4.8"/></svg>Cumple<small>Referencia</small></span><span class="requisito__medido">Verificación: ensayo del mecanismo</span></div>
+              <div class="requisito__pie"><span class="cumple cumplereferencia" title="Valor de referencia: todavía no hay una medición registrada que confirme este requisito."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-dasharray="3 3"/><path d="M8.5 12.2l2.3 2.3 4.7-4.8"/></svg>Cumple<small>Referencia</small></span><span class="requisito__medido">Verificación: ensayo del mecanismo</span></div>
             </article>
             <article class="metric-card requisito" data-estado="referencia" data-codigo="REC-MEC-02">
               <div class="metric-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17h4l3-8 4 10 3-6h4"/></svg></div>
               <div class="metric-card__label">Aceleración continua</div>
               <div class="metric-card__value requisito__limite"><span class="requisito__op">≤</span>0,5<span class="unit">m/s²</span></div>
-              <div class="requisito__pie"><span class="cumple cumple--referencia" title="Valor de referencia: todavía no hay una medición registrada que confirme este requisito."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-dasharray="3 3"/><path d="M8.5 12.2l2.3 2.3 4.7-4.8"/></svg>Cumple<small>Referencia</small></span><span class="requisito__medido">Verificación: ensayo del mecanismo</span></div>
+              <div class="requisito__pie"><span class="cumple cumplereferencia" title="Valor de referencia: todavía no hay una medición registrada que confirme este requisito."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-dasharray="3 3"/><path d="M8.5 12.2l2.3 2.3 4.7-4.8"/></svg>Cumple<small>Referencia</small></span><span class="requisito__medido">Verificación: ensayo del mecanismo</span></div>
             </article>
             <article class="metric-card requisito" data-estado="referencia" data-codigo="REC-MEC-02">
               <div class="metric-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/></svg></div>
               <div class="metric-card__label">Ruido</div>
               <div class="metric-card__value requisito__limite"><span class="requisito__op">≤</span>50<span class="unit">dBA</span></div>
-              <div class="requisito__pie"><span class="cumple cumple--referencia" title="Valor de referencia: todavía no hay una medición registrada que confirme este requisito."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-dasharray="3 3"/><path d="M8.5 12.2l2.3 2.3 4.7-4.8"/></svg>Cumple<small>Referencia</small></span><span class="requisito__medido">Verificación: ensayo del mecanismo</span></div>
+              <div class="requisito__pie"><span class="cumple cumplereferencia" title="Valor de referencia: todavía no hay una medición registrada que confirme este requisito."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-dasharray="3 3"/><path d="M8.5 12.2l2.3 2.3 4.7-4.8"/></svg>Cumple<small>Referencia</small></span><span class="requisito__medido">Verificación: ensayo del mecanismo</span></div>
             </article>
             <article class="metric-card requisito" data-estado="referencia" data-codigo="REC-MEC-02">
               <div class="metric-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.6 3h6.8L21 8.6v6.8L15.4 21H8.6L3 15.4V8.6z"/><path d="M8 12h8"/></svg></div>
               <div class="metric-card__label">Tiempo de parada de emergencia</div>
               <div class="metric-card__value requisito__limite"><span class="requisito__op">&lt;</span>100<span class="unit">ms</span></div>
-              <div class="requisito__pie"><span class="cumple cumple--referencia" title="Valor de referencia: todavía no hay una medición registrada que confirme este requisito."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-dasharray="3 3"/><path d="M8.5 12.2l2.3 2.3 4.7-4.8"/></svg>Cumple<small>Referencia</small></span><span class="requisito__medido">Verificación: ensayo del mecanismo</span></div>
+              <div class="requisito__pie"><span class="cumple cumplereferencia" title="Valor de referencia: todavía no hay una medición registrada que confirme este requisito."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-dasharray="3 3"/><path d="M8.5 12.2l2.3 2.3 4.7-4.8"/></svg>Cumple<small>Referencia</small></span><span class="requisito__medido">Verificación: ensayo del mecanismo</span></div>
             </article>
           </div>
         </div>
