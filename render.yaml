@@ -3,9 +3,6 @@ services:
     name: motrix-tecnoweb1
     env: node
     plan: free
-    # Node 20 LTS required for better-sqlite3@11.3.1 compatibility
-    # Render default (Node 26) breaks native modules
-    nodeVersion: "20"
     buildCommand: npm install && npm run build
     startCommand: node server/index.cjs
     envVars:
@@ -20,7 +17,6 @@ services:
       - key: DATABASE_URL
         value: "file:./dev.db"
       # JWT_SECRET and DEVICE_MASTER_KEY: set these as secrets in Render dashboard after deploy
-# sync: false prevents Render from committing these from git history
       - key: SESSION_TTL_HOURS
         value: "12"
       - key: RESET_TOKEN_TTL_MINUTES
@@ -33,20 +29,3 @@ services:
         value: "paciente1"
       - key: DEVICE_OFFLINE_AFTER_SEC
         value: "15"
-      # Optional: Add these if you configure email/MQTT later
-      # - key: SMTP_HOST
-      #   value: ""
-      # - key: SMTP_PORT
-      #   value: "587"
-      # - key: SMTP_USER
-      #   value: ""
-      # - key: SMTP_PASS
-      #   value: ""
-      # - key: SMTP_FROM
-      #   value: "MOTRIX <no-reply@yourdomain.com>"
-      # - key: MQTT_URL
-      #   value: ""
-      # - key: MQTT_USERNAME
-      #   value: ""
-      # - key: MQTT_PASSWORD
-      #   value: ""
