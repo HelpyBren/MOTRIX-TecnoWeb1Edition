@@ -39,7 +39,7 @@
   .status-grid { grid-template-columns: 1fr; }
 }
 
-/* ============ 768px — mÃ³viles grandes / tablets verticales ============ */
+/* ============ 768px — móviles grandes / tablets verticales ============ */
 @media (max-width: 768px) {
   .landing__nav { padding: 20px; }
   .landing__nav .badge-live span:not(.dot-only) { display: none; }
@@ -79,7 +79,7 @@
   .metric-card__value { font-size: 1.1rem; }
 }
 
-/* ============ 480px — mÃ³viles pequeÃ±os ============ */
+/* ============ 480px — móviles pequeños ============ */
 @media (max-width: 480px) {
   .brand__name { font-size: 1.1rem; }
   .hero__stats { gap: 18px; }

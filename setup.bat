@@ -1,28 +1,80 @@
 @echo off
-color 3a
-echo WELCOME TO THE 'THE HAUNTED CASSETTE' CODER EXPERIENCE
+echo.
+echo ==========================================
+echo  MOTRIX - Node.js Version Setup
+echo ==========================================
+echo.
+
+:: Initial dialogue: what version does the user want?
+set /p NODE_VERSION="Node version (20/24, Enter=20): "
+
+if "%NODE_VERSION%"=="" set NODE_VERSION=20
+
+if /i "%NODE_VERSION%"=="20" goto :node20
+
+if /i "%NODE_VERSION%"=="24" goto :node24
+
+echo.
+echo Invalid option: %NODE_VERSION%
+echo Using default: Node 20
+goto :node20
+
+:node20
+echo.
+echo == Configuring Node.js 20.x ==
+echo.
+
+:: Try to use nvm if available
+if exist "%USERPROFILE%\.nvm\nvm.sh" (
+    call "%USERPROFILE%\.nvm\nvm.sh" use 20
+) else if exist "%USERPROFILE%\AppData\Roaming\nvm\settings.txt" (
+    call %APPDATA%\nvm\nvm.bat use 20
+) else (
+    echo.
+    echo nvm not found automatically.
+    echo Using currently installed Node version.
+)
+
+:: Verify and show version
+for /f "tokens=*" %%v in ('node --version') do set CURRENT_VER=%%v
+
+echo.
+echo Current Node version: %CURRENT_VER%
+echo.
+echo == Environment ready for MOTRIX (Node 20) ==
+echo.
+echo To switch to Node 24 later, run: setup.bat and type "24"
+echo.
 pause
-echo INSTALLING/SETTING LIBRARIES
-@echo on
-haxelib setup
-haxelib git away3d https://github.com/CodenameCrew/away3d --always
-haxelib set flixel 5.2.2 --always
-haxelib set flixel-tools 1.5.1 --always
-haxelib set flixel-addons 3.0.2 --always
-haxelib set flixel-ui 2.5.0 --always
-haxelib set sscript 5.2.0 --always
-haxelib set hxcodec 2.6.1 --always
-haxelib set lime 8.0.1 --always
-haxelib --global git linc_luajit https://github.com/superpowers04/linc_luajit.git
-haxelib set openfl 9.2.1 --always
-haxelib set haxeui-core 1.7.0 --always
-haxelib set haxeui-flixel 1.7.0 --always
-haxelib set tjson 1.4.0 --always
-haxelib set hxvlc 1.2.0 --skip-dependencies
-haxelib run lime setup
-@echo off
-set /p answer=Are you planning on compiling with the debug flag? E.G. "lime test windows -debug" (Y/N)?
-if /i "%answer:~,1%" EQU "Y" echo haxelib install hxcpp-debug-server & haxelib set hxcpp-debug-server 1.2.4 -- always
-if /i "%answer:~,1%" EQU "N" echo Skipping hxcpp-debug-server
-echo DONE
+exit /b
+
+:node24
+echo.
+echo == Configuring Node.js 24.x ==
+echo.
+echo ⚠️  WARNING: Node 24 not compatible with better-sqlite3 11.10.0
+echo This is for local tests only, not Render deployment.
+echo.
+set /p CONFIRM="Do you really want Node 24? (Y/N): "
+
+if /i "%CONFIRM%"=="Y" (
+    if exist "%USERPROFILE%\.nvm\nvm.sh" (
+        call "%USERPROFILE%\.nvm\nvm.sh" use 24
+    ) else (
+        echo nvm not found.
+    )
+    for /f "tokens=*" %%v in ('node --version') do set CURRENT_VER=%%v
+    echo.
+    echo Current Node version: %CURRENT_VER%
+    echo.
+    echo Node 24 configured
+    echo ⚠️  Remember: better-sqlite3 11.10.0 requires Node 20 LTS
+    echo Render will use Node 20 automatically.
+) else (
+    echo.
+    echo Cancelled. Using Node 20.
+)
+
+goto :node20
+
 pause
