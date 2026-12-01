@@ -40,7 +40,7 @@ async function createAdminIfNeeded() {
         nombre: adminNombre,
         usuario: adminUsuario,
         correo: adminCorreo,
-        password: passwordHash,
+        passwordHash: passwordHash,
         rol: "ADMIN",
       },
     });
