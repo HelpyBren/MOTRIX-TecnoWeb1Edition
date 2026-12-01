@@ -1,0 +1,51 @@
+services:
+  - type: web
+    name: motrix-tecnoweb1
+    env: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: node server/index.cjs
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3003
+      - key: TRUST_PROXY
+        value: "true"
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: DATABASE_URL
+        value: "file:./dev.db"
+      - key: JWT_SECRET
+        sync: false
+      - key: DEVICE_MASTER_KEY
+        sync: false
+      - key: SESSION_TTL_HOURS
+        value: "12"
+      - key: RESET_TOKEN_TTL_MINUTES
+        value: "30"
+      - key: MAX_FAILED_LOGINS
+        value: "5"
+      - key: LOCK_MINUTES
+        value: "15"
+      - key: MQTT_TOPIC_BASE
+        value: "paciente1"
+      - key: DEVICE_OFFLINE_AFTER_SEC
+        value: "15"
+      # Optional: Add these if you configure email/MQTT later
+      # - key: SMTP_HOST
+      #   value: ""
+      # - key: SMTP_PORT
+      #   value: "587"
+      # - key: SMTP_USER
+      #   value: ""
+      # - key: SMTP_PASS
+      #   value: ""
+      # - key: SMTP_FROM
+      #   value: "MOTRIX <no-reply@yourdomain.com>"
+      # - key: MQTT_URL
+      #   value: ""
+      # - key: MQTT_USERNAME
+      #   value: ""
+      # - key: MQTT_PASSWORD
+      #   value: ""
