@@ -25,4 +25,4 @@ async function checkSchema() {
   }
 }
 
-module.exports = { prisma, dbPath, resolveSqlitePath, checkSchema };
+module.exports = { prisma, dbPath, resolveSqlitePath, checkSchema, PrismaClientKnownRequestError };
