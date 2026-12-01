@@ -565,7 +565,9 @@
   }
   function vistaDesdeHash() {
     const h = location.hash.replace("#", "");
-    return h === "monitor" ? "dashboard" : (h || "resumen");
+    // Si no hay hash y estamos en dashboard.html, default a "dashboard" para que el contenido se muestre
+    if (!h) return "dashboard";
+    return h === "monitor" ? "dashboard" : h;
   }
 
   function configurarSidebar() {
@@ -574,7 +576,17 @@
     el.menuBtn.addEventListener("click", abrir);
     el.sidebarOverlay.addEventListener("click", cerrar);
     document.querySelectorAll(".nav-item").forEach((item) => item.addEventListener("click", cerrar));
-    window.addEventListener("hashchange", () => cambiarVista(vistaDesdeHash()));
+    // Fix: hashchange guard simplified - prevent dashboard from being hidden after initial load
+    // When hash changes, if the new view would be "resumen", keep "dashboard" so the content stays visible
+    window.addEventListener("hashchange", () => {
+      const nuevaVista = vistaDesdeHash();
+      // Si la nueva vista es resumen, mantener dashboard para que el contenido se muestre
+      if (nuevaVista === "resumen") {
+        cambiarVista("dashboard");
+        return;
+      }
+      cambiarVista(nuevaVista);
+    });
   }
 
   function configurarControlesGrafica() {

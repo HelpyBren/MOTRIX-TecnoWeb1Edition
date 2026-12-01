@@ -1,18 +1,18 @@
 /* ======================================================================
-   MOTRIX — módulo Historial y exportación a Excel
+   MOTRIX — mÃ³dulo Historial y exportaciÃ³n a Excel
    Los filtros se aplican en el servidor; la tabla y el archivo .xlsx
    usan exactamente la misma consulta y respetan los permisos del usuario.
    ====================================================================== */
 window.MotrixViews = window.MotrixViews || {};
 window.MotrixViews.historial = function (container, h) {
   let sesiones = [];
-  const TERAPIAS = [["Flexión", "Flexión-Extensión"], ["Extensión", "Abducción-Aducción"], ["Pronación", "Rotación interna y externa"], ["Supinación", "Circunducción plana"]];
+  const TERAPIAS = [["FlexiÃ³n", "FlexiÃ³n-ExtensiÃ³n"], ["ExtensiÃ³n", "AbducciÃ³n-AducciÃ³n"], ["PronaciÃ³n", "RotaciÃ³n interna y externa"], ["SupinaciÃ³n", "CircunducciÃ³n plana"]];
 
   function render() {
     container.innerHTML = `
       <div class="module-view">
         <div class="module-header">
-          <div><h1>Historial y exportación</h1><p>Consulta las sesiones guardadas y descárgalas en Excel con los mismos filtros.</p></div>
+          <div><h1>Historial y exportaciÃ³n</h1><p>Consulta las sesiones guardadas y descÃ¡rgalas en Excel con los mismos filtros.</p></div>
         </div>
         <form class="module-card filtros" id="formFiltros" novalidate>
           <div class="filtros__grid">
@@ -21,7 +21,7 @@ window.MotrixViews.historial = function (container, h) {
             <label>Paciente<select name="pacienteId"><option value="">Todos</option></select></label>
             <label>Terapia<select name="terapia"><option value="">Todas</option>${TERAPIAS.map(([v, l]) => `<option value="${v}">${l}</option>`).join("")}</select></label>
             <label>Equipo<select name="dispositivoId"><option value="">Todos</option><option value="ninguno">Sin equipo registrado</option></select></label>
-            ${h.esAdmin ? `<label>Registrada por<select name="usuarioId"><option value="">Cualquiera</option><option value="ninguno">Registros históricos (sin usuario)</option></select></label>` : ""}
+            ${h.esAdmin ? `<label>Registrada por<select name="usuarioId"><option value="">Cualquiera</option><option value="ninguno">Registros histÃ³ricos (sin usuario)</option></select></label>` : ""}
             <label class="filtros__busqueda">Buscar<input type="search" name="q" placeholder="Paciente, ID o terapia"></label>
           </div>
           <div class="filtros__acciones">
@@ -33,14 +33,14 @@ window.MotrixViews.historial = function (container, h) {
         </form>
         <div class="module-card">
           <div class="table-wrap"><table class="motrix-table">
-            <thead><tr><th scope="col">Fecha</th><th scope="col">Paciente</th><th scope="col">Terapia</th><th scope="col" class="num">Duración</th><th scope="col" class="num">Reps.</th><th scope="col" class="num">RMS prom.</th><th scope="col" class="num">Fuerza máx.</th><th scope="col">Equipo</th></tr></thead>
+            <thead><tr><th scope="col">Fecha</th><th scope="col">Paciente</th><th scope="col">Terapia</th><th scope="col" class="num">DuraciÃ³n</th><th scope="col" class="num">Reps.</th><th scope="col" class="num">RMS prom.</th><th scope="col" class="num">Fuerza mÃ¡x.</th><th scope="col">Equipo</th></tr></thead>
             <tbody id="tablaHistorial"><tr><td colspan="8" class="empty-state">Cargando…</td></tr></tbody>
           </table></div>
         </div>
       </div>
       <div class="module-modal hidden" id="modalSesion" role="dialog" aria-modal="true" aria-labelledby="tituloSesion">
         <div class="module-modal__box small">
-          <div class="module-modal__head"><h2 id="tituloSesion">Detalle de sesión</h2><button class="modal-close" id="cerrarDetalle" aria-label="Cerrar">×</button></div>
+          <div class="module-modal__head"><h2 id="tituloSesion">Detalle de sesiÃ³n</h2><button class="modal-close" id="cerrarDetalle" aria-label="Cerrar">×</button></div>
           <div id="detalleSesion"></div>
         </div>
       </div>`;
@@ -67,7 +67,7 @@ window.MotrixViews.historial = function (container, h) {
         h.esAdmin ? MotrixApi.get("/usuarios") : Promise.resolve([]),
       ]);
       form.pacienteId.insertAdjacentHTML("beforeend", pacientes.sort((a, b) => a.nombre.localeCompare(b.nombre))
-        .map((p) => `<option value="${h.esc(p.id)}">${h.esc(p.nombre)} · ${h.esc(p.id.slice(0, 6))}</option>`).join(""));
+        .map((p) => `<option value="${h.esc(p.id)}">${h.esc(p.nombre)} Â· ${h.esc(p.id.slice(0, 6))}</option>`).join(""));
       form.dispositivoId.insertAdjacentHTML("beforeend", disp.dispositivos.map((d) => `<option value="${d.id}">${h.esc(d.nombre)} (${h.esc(d.codigo)})</option>`).join(""));
       if (form.usuarioId) form.usuarioId.insertAdjacentHTML("beforeend", usuarios.map((u) => `<option value="${h.esc(u.id)}">${h.esc(u.nombre)}</option>`).join(""));
     } catch (e) { h.toast(e.message, "danger"); }
@@ -96,9 +96,9 @@ window.MotrixViews.historial = function (container, h) {
   function pintar() {
     const tbody = document.getElementById("tablaHistorial");
     if (!tbody) return;
-    document.getElementById("contadorHistorial").textContent = `${sesiones.length} sesión(es)`;
+    document.getElementById("contadorHistorial").textContent = `${sesiones.length} sesiÃ³n(es)`;
     tbody.innerHTML = sesiones.length ? sesiones.map((s) => `
-      <tr class="history-row" data-id="${h.esc(s.id)}" tabindex="0" aria-label="Ver detalle de la sesión de ${h.esc(s.pacienteNombre)}">
+      <tr class="history-row" data-id="${h.esc(s.id)}" tabindex="0" aria-label="Ver detalle de la sesiÃ³n de ${h.esc(s.pacienteNombre)}">
         <td>${h.formatearFecha(s.fecha)}</td>
         <td><strong>${h.esc(s.pacienteNombre)}</strong>${s.registradaPor ? `<small class="table-sub">por ${h.esc(s.registradaPor.nombre)}</small>` : ""}</td>
         <td>${h.esc(s.terapia || "—")}</td>
@@ -138,22 +138,22 @@ window.MotrixViews.historial = function (container, h) {
       ${fila("Paciente", h.esc(s.pacienteNombre))}
       ${fila("Fecha", h.formatearFecha(s.fecha, { dateStyle: "full", timeStyle: "short" }))}
       ${fila("Terapia", h.esc(s.terapia || "—"))}
-      ${fila("Duración", h.formatearSeg(s.duracionSeg))}
+      ${fila("DuraciÃ³n", h.formatearSeg(s.duracionSeg))}
       ${fila("Repeticiones", s.repeticiones)}
       ${fila("RMS promedio", `${Number(s.rmsPromedio || 0).toFixed(2)} mV`)}
-      ${fila("Fuerza máxima", `${Number(s.fuerzaMaxima || 0).toFixed(1)} N`)}
-      ${fila("Ángulo promedio", s.anguloPromedio ? `${Number(s.anguloPromedio).toFixed(0)}°` : "Sin dato")}
-      ${fila("Temperatura promedio", s.temperaturaPromedio ? `${Number(s.temperaturaPromedio).toFixed(1)} °C` : "Sin dato")}
+      ${fila("Fuerza mÃ¡xima", `${Number(s.fuerzaMaxima || 0).toFixed(1)} N`)}
+      ${fila("Ãngulo promedio", s.anguloPromedio ? `${Number(s.anguloPromedio).toFixed(0)}Â°` : "Sin dato")}
+      ${fila("Temperatura promedio", s.temperaturaPromedio ? `${Number(s.temperaturaPromedio).toFixed(1)} Â°C` : "Sin dato")}
       ${fila("Equipo", s.dispositivo ? h.esc(`${s.dispositivo.nombre} (${s.dispositivo.codigo})`) : "No registrado")}
-      ${fila("Registrada por", s.registradaPor ? h.esc(s.registradaPor.nombre) : "Registro histórico")}
+      ${fila("Registrada por", s.registradaPor ? h.esc(s.registradaPor.nombre) : "Registro histÃ³rico")}
     </div>
-    ${h.esAdmin ? `<div class="form-actions"><button class="module-btn danger-btn" id="eliminarSesion">Eliminar sesión</button></div>` : ""}`;
+    ${h.esAdmin ? `<div class="form-actions"><button class="module-btn danger-btn" id="eliminarSesion">Eliminar sesiÃ³n</button></div>` : ""}`;
     document.getElementById("modalSesion").classList.remove("hidden");
     document.getElementById("cerrarDetalle").focus();
     const del = document.getElementById("eliminarSesion");
     if (del) del.onclick = async () => {
-      if (!(await h.confirmar("La sesión se eliminará de la base de datos.", { titulo: "Eliminar sesión", aceptar: "Eliminar", peligro: true }))) return;
-      try { await MotrixApi.del(`/sesiones/${encodeURIComponent(s.id)}`); cerrarDetalle(); h.toast("Sesión eliminada.", "success"); cargar(); }
+      if (!(await h.confirmar("La sesiÃ³n se eliminarÃ¡ de la base de datos.", { titulo: "Eliminar sesiÃ³n", aceptar: "Eliminar", peligro: true }))) return;
+      try { await MotrixApi.del(`/sesiones/${encodeURIComponent(s.id)}`); cerrarDetalle(); h.toast("SesiÃ³n eliminada.", "success"); cargar(); }
       catch (e) { h.toast(e.message, "danger"); }
     };
   }

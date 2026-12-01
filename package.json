@@ -13,7 +13,7 @@
     "db:migrate": "node scripts/migrate.js",
     "db:generate": "prisma generate",
     "db:studio": "prisma studio",
-    "admin:crear": "node scripts/crear-admin.cjs",
+    "admin:crear": "node scripts/crear-admin.js",
     "clave:maestra": "node -e \"console.log(require('crypto').randomBytes(32).toString('hex'))\"",
     "test": "node --test tests/*.test.js",
     "postinstall": "prisma generate"
@@ -31,7 +31,8 @@
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-router-dom": "^7.18.7",
-    "sqlite3": "^5.1.7"
+    "sqlite3": "^5.1.7",
+    "better-sqlite3": "^11.3.1"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.2.1",

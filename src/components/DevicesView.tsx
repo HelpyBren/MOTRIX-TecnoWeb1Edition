@@ -10,7 +10,7 @@ const EMPTY: Dispositivo[] = []
 
 export function DevicesView() {
   const { data, loading, error, reload } = useResource(api.dispositivos.list)
-  const dispositivos = data ?? EMPTY
+  const dispositivos = data ? (Array.isArray(data) ? data : []) : EMPTY
   const [creating, setCreating] = useState(false)
   const { notice, show } = useNotice()
 

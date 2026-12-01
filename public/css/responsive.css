@@ -31,9 +31,15 @@
   .topbar__menu-btn { display: flex; }
 
   .landing__nav, .landing__hero, .landing__features { padding-left: 32px; padding-right: 32px; }
+
+  /* Dashboard mobile: content se ajusta sin sidebar */
+  .content { padding: 20px; }
+  .content__row-top { grid-template-columns: 1fr; }
+  .content__row-mid { grid-template-columns: 1fr; }
+  .status-grid { grid-template-columns: 1fr; }
 }
 
-/* ============ 768px — móviles grandes / tablets verticales ============ */
+/* ============ 768px — mÃ³viles grandes / tablets verticales ============ */
 @media (max-width: 768px) {
   .landing__nav { padding: 20px; }
   .landing__nav .badge-live span:not(.dot-only) { display: none; }
@@ -57,11 +63,23 @@
   .control-buttons { justify-content: center; }
   .ctrl-btn { flex: 1; justify-content: center; }
 
-  .patient-card__meta { grid-template-columns: repeat(2, 1fr); }
-  .status-grid { grid-template-columns: 1fr; }
+  /* Dashboard mobile adjustments */
+  .content__row-top { gap: 16px; }
+  .content__row-mid { gap: 16px; }
+  .status-grid { grid-template-columns: 1fr; gap: 12px; }
+  .status-item { padding: 10px; }
+  .status-item__icon { width: 32px; height: 32px; }
+
+  .patient-card__meta { grid-template-columns: 1fr; }
+  .patient-card { padding: 20px; }
+  .patient-card__top { gap: 10px; }
+  .patient-card__avatar { width: 40px; height: 40px; font-size: 0.9rem; }
+
+  .metrics-row { gap: 12px; }
+  .metric-card__value { font-size: 1.1rem; }
 }
 
-/* ============ 480px — móviles pequeños ============ */
+/* ============ 480px — mÃ³viles pequeÃ±os ============ */
 @media (max-width: 480px) {
   .brand__name { font-size: 1.1rem; }
   .hero__stats { gap: 18px; }
@@ -72,4 +90,15 @@
   .chart-tool-btn { flex: 1; text-align: center; }
   .toast-stack { left: 16px; right: 16px; bottom: 16px; }
   .toast { min-width: 0; }
+
+  /* Dashboard mobile: single column layout */
+  .content__row-top { grid-template-columns: 1fr; }
+  .content__row-mid { grid-template-columns: 1fr; }
+
+  /* Adjust chart card height for mobile */
+  .chart-card { min-height: 300px; padding: 16px; }
+  .chart-card__head h2 { font-size: 1rem; }
+
+  /* Adjust metrics for very small screens */
+  .metric-card__trend { display: none; }
 }

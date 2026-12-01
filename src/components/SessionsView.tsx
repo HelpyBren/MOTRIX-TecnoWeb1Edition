@@ -18,7 +18,7 @@ const EMPTY: Sesion[] = []
 
 export function SessionsView({ pacientes, activeId }: { pacientes: Paciente[]; activeId?: string }) {
   const { data, loading, error, reload } = useResource(api.sesiones.list)
-  const sesiones = data ?? EMPTY
+  const sesiones = data ? (Array.isArray(data) ? data : []) : EMPTY
   const [query, setQuery] = useState('')
   const [creating, setCreating] = useState(false)
   const { notice, show } = useNotice()

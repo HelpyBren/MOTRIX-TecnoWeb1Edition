@@ -1,40 +1,65 @@
-const { PrismaClient } = require('@prisma/client');
-const { PrismaBetterSQLite3 } = require('@prisma/adapter-better-sqlite3');
-const { hash } = require('bcrypt');
+/* ======================================================================
+   MOTRIX — Crear (o restablecer) un administrador desde la terminal.
+   Uso:  npm run admin:crear
+   ====================================================================== */
+"use strict";
 
-const prisma = new PrismaClient({
-  adapter: new PrismaBetterSQLite3({ url: 'file:./prisma/dev.db' }, { timestampFormat: 'unixepoch-ms' })
-});
+const { PrismaClient } = require('@prisma/client');
+const { hashPassword, passwordProblem } = require('./server/utils/security.cjs');
+
+const prisma = new PrismaClient();
 
 async function createAdmin() {
   const username = 'admin';
   const email = 'admin@motrix.com';
-  const password = 'admin123'; // Change this!
-  const hashedPassword = await hash(password, 10);
+  const password = 'Cambiar123'; // Change this!
+  const problema = passwordProblem(password);
+  if (problema) throw new Error(problema);
 
   try {
-    const user = await prisma.usuario.create({
-      data: {
-        nombre: 'Administrador',
-        usuario: username,
-        correo: email,
-        passwordHash: hashedPassword,
-        rol: 'admin',
-        activo: true
-      }
+    const existing = await prisma.usuario.findFirst({
+      where: { OR: [{ usuario: username }, { correo: email }] }
     });
 
-    console.log('✅ Admin user created!');
-    console.log('   - Username:', username);
-    console.log('   - Email:', email);
-    console.log('   - Password:', password);
-    console.log('\nUse these credentials to login.');
+    const hashedPassword = await hashPassword(password);
+
+    if (existing) {
+      await prisma.usuario.update({
+        where: { id: existing.id },
+        data: {
+          nombre: 'Administrador',
+          usuario: username,
+          correo: email,
+          passwordHash: hashedPassword,
+          rol: 'ADMIN',
+          activo: true,
+          intentosFallidos: 0,
+          bloqueadoHasta: null,
+        }
+      });
+      console.log('\n✔ Usuario "' + username + '" actualizado como administrador.');
+    } else {
+      const user = await prisma.usuario.create({
+        data: {
+          nombre: 'Administrador',
+          usuario: username,
+          correo: email,
+          passwordHash: hashedPassword,
+          rol: 'ADMIN',
+          activo: true
+        }
+      });
+      console.log('\n✔ Administrador "' + username + '" creado.');
+    }
+
+    console.log('   - Usuario: ' + username);
+    console.log('   - Email: ' + email);
+    console.log('   - Contraseña: ' + password);
+    console.log('\nCambia la contraseña después de iniciar sesión.');
 
   } catch (error) {
-    console.error('❌ Error creating admin:', error.message);
-    if (error.code === 'P2002') {
-      console.log('   Username or email already exists.');
-    }
+    console.error('\n✖ Error:', error.message);
+    process.exit(1);
   } finally {
     await prisma.$disconnect();
   }

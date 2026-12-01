@@ -13,7 +13,7 @@
    ====================================================================== */
 "use strict";
 const mqtt = require("mqtt");
-const { verificarComando } = require("../server/services/deviceCrypto");
+const { verificarComando } = require("../server/services/deviceCrypto.cjs");
 
 const arg = (n, d) => { const i = process.argv.indexOf(`--${n}`); return i > -1 ? process.argv[i + 1] : d; };
 const url = arg("url", "mqtt://localhost:1883");

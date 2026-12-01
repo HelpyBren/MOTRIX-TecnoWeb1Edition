@@ -9,9 +9,32 @@
   <link rel="icon" type="image/png" href="assets/favicon.png" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
   <link rel="preload" as="font" href="assets/fonts/saira-variable.woff2" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="css/sitio.css">
 </head>
 <body>
-  <div id="root"></div>
-  <script type="module" src="/src/main.tsx"></script>
+  <div class="acceso">
+    <div class="acceso__visual" aria-hidden="true">
+      <picture>
+        <source type="image/webp" srcset="assets/img/hero-1280.webp">
+        <img src="assets/img/hero-1280.jpg" alt="" style="object-position:38% 50%">
+      </picture>
+      <div class="acceso__cita">
+        <p>Cada sesión registrada, cada avance visible.</p>
+        <span>Plataforma clínica MOTRIX</span>
+      </div>
+    </div>
+    <div class="acceso__panel">
+      <a class="marca" href="index.html" aria-label="MOTRIX, volver a la portada">
+        <img src="assets/img/logo-mark.png" alt="" width="38" height="36"><span>MOTRIX</span>
+      </a>
+      <p class="provisional">Plataforma web de rehabilitación con datos en tiempo real</p>
+      <div class="fila-entre">
+        <a href="login.html">Ingresar</a>
+        <a href="registrarse.html">Crear cuenta</a>
+      </div>
+      <p class="acceso__pie"><a href="login.html">Ingresar</a></p>
+    </div>
+  </div>
+  <script src="js/sitio.js"></script>
 </body>
 </html>

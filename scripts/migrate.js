@@ -17,7 +17,7 @@ const Database = require("better-sqlite3");
 
 process.env.DOTENV_PATH = process.env.DOTENV_PATH || path.join(__dirname, "..", ".env");
 const config = require("../server/config.cjs");
-const { resolveSqlitePath } = require("../server/db-path");
+const { resolveSqlitePath } = require("../server/db-path.cjs");
 
 const dbPath = resolveSqlitePath(config.databaseUrl);
 const migrationsDir = path.join(config.root, "prisma", "migrations");

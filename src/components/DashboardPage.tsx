@@ -38,15 +38,15 @@ const DEFAULT_TOPIC_BASE = 'paciente1'
 
 function useSSEEmg(patientId: string | null, deviceTopicBase: string | null = null) {
   const [data, setData] = useState<EMGDataPoint[]>([])
-  const [connected, setConnected] = useState(true) // Start connected for demo
+  const [connected, setConnected] = useState(false) // Start disconnected - will connect when MQTT is available
   const [error, setError] = useState<string | null>(null)
 
-  // Use device topic if available, otherwise use default or patientId-based topic
-  const effectiveTopic = deviceTopicBase || (patientId ? `paciente${patientId.slice(-4)}` : DEFAULT_TOPIC_BASE)
-
-  // Mock SSE simulation for demo/testing (remove when real MQTT is set up)
+  // Only simulate data when we have a device topic (actual connection would require MQTT broker)
+  // When no device is available, return empty data - chart will show placeholder message
   useEffect(() => {
-    // Simulate real-time EMG data for demonstration
+    if (!deviceTopicBase) return // Don't simulate if no device topic
+
+    // Simulate real-time EMG data for demonstration when device is connected
     const interval = setInterval(() => {
       setData(prev => {
         const next = [...prev]
@@ -71,7 +71,7 @@ function useSSEEmg(patientId: string | null, deviceTopicBase: string | null = nu
     }, 100)
 
     return () => clearInterval(interval)
-  }, [effectiveTopic])
+  }, [deviceTopicBase])
 
   return { data, connected, error }
 }
@@ -91,8 +91,8 @@ export function DashboardPage() {
   const { user } = useAuth()
   const pacientes = useResource(api.pacientes.list)
   const deviceList = useResource(api.dispositivos.list)
-  const patientList = pacientes.data ?? NO_PATIENTS
-  const devices = deviceList.data ?? NO_DEVICES
+  const patientList = pacientes.data ? (Array.isArray(pacientes.data) ? pacientes.data : []) : NO_PATIENTS
+  const devices = deviceList.data ? (Array.isArray(deviceList.data) ? deviceList.data : []) : NO_DEVICES
   const [activeId, setActiveId] = useState<string | null>(getActivePatientId())
   const patient = patientList.find((p) => p.id === activeId) ?? patientList[0] ?? null
 
@@ -105,7 +105,7 @@ export function DashboardPage() {
   const activeDevice = devices.find((d) => d.estado === 'Conectado')
   const deviceTopicBase = activeDevice?.topicBase ?? null
 
-  const [activeView, setActiveView] = useState('Dashboard')
+  const [activeView, setActiveView] = useState<'Dashboard' | 'Pacientes' | 'Sesiones' | 'Dispositivos' | 'Historial' | 'Configuracion'>('Dashboard')
   const [menuOpen, setMenuOpen] = useState(false)
   const [clock, setClock] = useState(() => new Date().toLocaleTimeString('es-BO', { hour12: false }))
 
@@ -249,31 +249,19 @@ export function DashboardPage() {
                     </div>
                   </section>
                 </div>
-                {/* EMG Chart Section */}
-                {emgConnected && emgData.length > 0 ? (
-                  <EMGChart data={emgData} />
-                ) : emgError ? (
-                  <section className="chart-card">
-                    <div className="chart-card__head">
-                      <div>
-                        <h2>Señal EMG en tiempo real</h2>
-                        <p className="error-text">{emgError}</p>
-                      </div>
-                    </div>
-                    <div className="chart-canvas-wrap dashboard-chart-placeholder">
-                      Reintenta conectando el dispositivo MOTRIX
-                    </div>
-                  </section>
+                {/* EMG Chart Section - show chart when we have data, regardless of connection status */}
+                {emgData.length > 0 ? (
+                  <EMGChart data={emgData} key={`emg-chart-${emgData.length}`} />
                 ) : (
                   <section className="chart-card">
                     <div className="chart-card__head">
                       <div>
                         <h2>Señal EMG en tiempo real</h2>
-                        <p>Esperando datos del dispositivo</p>
+                        <p>Conecta el dispositivo MOTRIX para visualizar la señal EMG</p>
                       </div>
                     </div>
                     <div className="chart-canvas-wrap dashboard-chart-placeholder">
-                      Conecta el dispositivo MOTRIX para visualizar la señal EMG
+                      Esperando datos del dispositivo...
                     </div>
                   </section>
                 )}
@@ -373,6 +361,7 @@ interface EMGChartProps {
 function EMGChart({ data }: EMGChartProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const chartRef = useRef<Chart | null>(null)
+  const initializedRef = useRef(false)
 
   useEffect(() => {
     if (!canvasRef.current) return
@@ -381,83 +370,96 @@ function EMGChart({ data }: EMGChartProps) {
     import('chart.js/auto').then(({ Chart, registerables }) => {
       Chart.register(...registerables)
 
-      const ctx = canvasRef.current!.getContext('2d')
+      const ctx = canvasRef.current?.getContext('2d')
       if (!ctx) return
 
-      const chart = new Chart(ctx, {
-        type: 'line',
-        data: {
-          labels: data.map((_, i) => ''),
-          datasets: [
-            {
-              label: 'EMG Signal',
-              data: data.map(d => d.emg),
-              borderColor: '#2a978f',
-              backgroundColor: 'rgba(42, 151, 143, 0.1)',
-              borderWidth: 1.5,
-              pointRadius: 0,
-              tension: 0.3,
-              fill: true,
-            }
-          ]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          scales: {
-            x: {
-              display: false,
-              grid: { display: false }
-            },
-            y: {
-              display: true,
-              position: 'right',
-              ticks: {
-                color: '#5b6f80',
-                font: { size: 10 }
+      if (!initializedRef.current) {
+        // First initialization
+        const chart = new Chart(ctx, {
+          type: 'line',
+          data: {
+            labels: data.map((_, i) => ''),
+            datasets: [
+              {
+                label: 'EMG Signal',
+                data: data.map(d => d.emg),
+                borderColor: '#2a978f',
+                backgroundColor: 'rgba(42, 151, 143, 0.1)',
+                borderWidth: 1.5,
+                pointRadius: 0,
+                tension: 0.3,
+                fill: true,
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              x: {
+                display: false,
+                grid: { display: false }
               },
-              grid: {
-                drawOnChartArea: false,
-                color: 'rgba(0, 0, 0, 0.05)'
+              y: {
+                display: true,
+                position: 'right',
+                ticks: {
+                  color: '#5b6f80',
+                  font: { size: 10 }
+                },
+                grid: {
+                  drawOnChartArea: false,
+                  color: 'rgba(0, 0, 0, 0.05)'
+                }
               }
-            }
-          },
-          plugins: {
-            legend: { display: false },
-            tooltip: {
-              mode: 'index',
-              intersect: false,
-              backgroundColor: 'rgba(36, 43, 56, 0.9)',
-              titleColor: '#e6eef2',
-              bodyColor: '#8aa1b2',
-              cornerRadius: 6,
-              displayColors: false,
-              callbacks: {
-                label: (ctx) => `EMG: ${ctx.formattedValue.toFixed(2)} mV`,
-                title: (ctx) => `Muestra ${data.length - ctx[0].dataIndex}`
+            },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                mode: 'index',
+                intersect: false,
+                backgroundColor: 'rgba(36, 43, 56, 0.9)',
+                titleColor: '#e6eef2',
+                bodyColor: '#8aa1b2',
+                cornerRadius: 6,
+                displayColors: false,
+                callbacks: {
+                  label: (ctx) => {
+                    const value = ctx.parsed ?? ctx.formattedValue
+                    return `EMG: ${typeof value === 'number' ? value.toFixed(2) : value} mV`
+                  },
+                  title: (ctx) => {
+                    const dataIndex = ctx[0]?.dataIndex ?? 0
+                    return `Muestra ${data.length > 0 ? data.length - dataIndex : 0}`
+                  }
+                }
               }
+            },
+            animation: {
+              duration: 0
             }
-          },
-          animation: {
-            duration: 0
           }
-        }
-      })
+        })
 
-      chartRef.current = chart
+        chartRef.current = chart
+        initializedRef.current = true
+      }
 
-      return () => {
-        chart.destroy()
+      // Update data in-place (don't destroy/recreate chart)
+      if (chartRef.current) {
+        chartRef.current.data.labels = data.map((_, i) => '')
+        chartRef.current.data.datasets[0].data = data.map(d => d.emg)
+        chartRef.current.update()
       }
     })
-  }, [data])
 
-  // Update chart when data changes
-  useEffect(() => {
-    if (chartRef.current) {
-      chartRef.current.data.labels = data.map((_, i) => '')
-      chartRef.current.data.datasets[0].data = data.map(d => d.emg)
-      chartRef.current.update()
+    // Cleanup on unmount
+    return () => {
+      if (chartRef.current) {
+        chartRef.current.destroy()
+        chartRef.current = null
+        initializedRef.current = false
+      }
     }
   }, [data])
 
